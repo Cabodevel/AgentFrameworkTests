@@ -13,10 +13,10 @@ internal class GettingStarted : IRunnableSample
         AIAgent agent = new AzureOpenAIClient(
           new Uri(Environment.GetEnvironmentVariable("OPENAI_URL")!),
           new AzureCliCredential())
-            .GetChatClient("gpt-4o-mini")
+            .GetChatClient("gpt-5-nano")
             .CreateAIAgent(instructions: "You are good at telling jokes.");
 
-                Console.WriteLine(await agent.RunAsync("Tell me a joke about a pirate."));
-
-            }
+        Console.WriteLine(await agent.RunAsync("Tell me a joke about a pirate."));
+        Console.ReadKey();
+    }
 }
