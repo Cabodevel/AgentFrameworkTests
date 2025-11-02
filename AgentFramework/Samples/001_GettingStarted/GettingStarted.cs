@@ -4,7 +4,7 @@ using Azure.Identity;
 using Microsoft.Agents.AI;
 using OpenAI;
 
-namespace AgentFramework.Samples._001_GettingStarted;
+namespace AgentFramework.Samples;
 
 internal class GettingStarted : IRunnableSample
 {
@@ -13,10 +13,9 @@ internal class GettingStarted : IRunnableSample
         AIAgent agent = new AzureOpenAIClient(
           new Uri(Environment.GetEnvironmentVariable("OPENAI_URL")!),
           new AzureCliCredential())
-            .GetChatClient("gpt-5-nano")
+            .GetChatClient(Environment.GetEnvironmentVariable("DEPLOYMENT")!)
             .CreateAIAgent(instructions: "You are good at telling jokes.");
 
         Console.WriteLine(await agent.RunAsync("Tell me a joke about a pirate."));
-        Console.ReadKey();
     }
 }
